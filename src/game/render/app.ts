@@ -1,29 +1,57 @@
-import { Application, Graphics } from 'pixi.js'
+import { Application, Container } from 'pixi.js'
 import { GRID_COLS, GRID_ROWS, TILE_SIZE } from '../core/constants'
+import { parseMaze } from '../core/maze'
+import { createMazeLayer } from './mazeRenderer'
 
-/** Visual scale of the logical grid (proper letterbox scaling comes with phase 2). */
-const RENDER_SCALE = 3
+/** Logical scene size in pixels (the maze grid at TILE_SIZE). */
+export const SCENE_WIDTH = GRID_COLS * TILE_SIZE
+export const SCENE_HEIGHT = GRID_ROWS * TILE_SIZE
 
-export const CANVAS_WIDTH = GRID_COLS * TILE_SIZE * RENDER_SCALE
-export const CANVAS_HEIGHT = GRID_ROWS * TILE_SIZE * RENDER_SCALE
+export interface GameApp {
+  app: Application
+  /** Root of the letterboxed scene; all game layers live inside. */
+  scene: Container
+  destroy(): void
+}
 
 /** Creates and initializes the Pixi application (async in v8). */
-export async function createGameApp(): Promise<Application> {
+export async function createGameApp(): Promise<GameApp> {
   const app = new Application()
   await app.init({
-    width: CANVAS_WIDTH,
-    height: CANVAS_HEIGHT,
+    resizeTo: window,
     background: '#000000',
     antialias: true,
     resolution: window.devicePixelRatio || 1,
     autoDensity: true,
   })
 
-  // Placeholder frame so the mounted canvas is visible; the maze renderer replaces it in phase 2.
-  const frame = new Graphics()
-    .rect(1, 1, CANVAS_WIDTH - 2, CANVAS_HEIGHT - 2)
-    .stroke({ width: 2, color: 0x2121de, alpha: 0.8 })
-  app.stage.addChild(frame)
+  if (import.meta.env.DEV) {
+    // Expose for Pixi DevTools and debugging.
+    ;(globalThis as Record<string, unknown>).__PIXI_APP__ = app
+  }
 
-  return app
+  const scene = new Container()
+  app.stage.addChild(scene)
+
+  const maze = parseMaze()
+  scene.addChild(createMazeLayer(maze).container)
+
+  // Letterbox: uniform scale, centered; margins stay the stage background color.
+  const layout = (): void => {
+    const scale = Math.min(app.screen.width / SCENE_WIDTH, app.screen.height / SCENE_HEIGHT)
+    scene.scale.set(scale)
+    scene.position.set(
+      (app.screen.width - SCENE_WIDTH * scale) / 2,
+      (app.screen.height - SCENE_HEIGHT * scale) / 2,
+    )
+  }
+  layout()
+  app.renderer.on('resize', layout)
+
+  const destroy = (): void => {
+    app.renderer.off('resize', layout)
+    app.destroy(true, { children: true })
+  }
+
+  return { app, scene, destroy }
 }

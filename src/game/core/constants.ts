@@ -17,6 +17,10 @@ export const PACMAN_BASE_SPEED = 8;
 export const PELLET_COUNT = 240;
 export const ENERGIZER_COUNT = 4;
 
+// --- Spawn positions (tile coordinates) ---
+/** Pacman spawns centered between this tile and its right neighbour (classic). */
+export const PACMAN_SPAWN_TILE = { col: 13, row: 23 } as const
+
 // --- Scoring ---
 export const PELLET_SCORE = 10;
 export const ENERGIZER_SCORE = 50;

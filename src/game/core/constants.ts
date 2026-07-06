@@ -1,0 +1,26 @@
+// All gameplay constants live here (see docs/SPEC.md). No magic numbers elsewhere.
+
+// --- Maze grid (classic layout) ---
+export const GRID_COLS = 28;
+export const GRID_ROWS = 31;
+/** Logical tile size in pixels; the render layer scales it up. */
+export const TILE_SIZE = 8;
+
+// --- Timing ---
+/** Fixed logic tick rate, Hz. Render interpolates between ticks. */
+export const LOGIC_HZ = 60;
+
+// --- Speeds (tiles per second) ---
+export const PACMAN_BASE_SPEED = 8;
+
+// --- Pellets ---
+export const PELLET_COUNT = 240;
+export const ENERGIZER_COUNT = 4;
+
+// --- Scoring ---
+export const PELLET_SCORE = 10;
+export const ENERGIZER_SCORE = 50;
+/** Ghost kill chain within one frightened period. */
+export const GHOST_SCORES = [200, 400, 800, 1600] as const;
+export const EXTRA_LIFE_SCORE = 10_000;
+export const STARTING_LIVES = 3;

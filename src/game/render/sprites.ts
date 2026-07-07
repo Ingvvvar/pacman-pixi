@@ -23,6 +23,23 @@ export interface PacmanSprite {
   update(x: number, y: number, dir: Direction, distanceTravelled: number): void
 }
 
+/** The bonus fruit (a cherry pair); shown/hidden by fruit events. */
+export function createFruitSprite(): Graphics {
+  const fruit = new Graphics()
+  // Stems meeting at the top, then two berries.
+  fruit
+    .moveTo(0, -3.2)
+    .lineTo(-2.2, 0.8)
+    .moveTo(0, -3.2)
+    .lineTo(2.4, 1.6)
+    .stroke({ width: 0.9, color: 0x00a800 })
+    .circle(-2.2, 1.6, 2.1)
+    .circle(2.4, 2.4, 2.1)
+    .fill(0xff0000)
+  fruit.visible = false
+  return fruit
+}
+
 export function createPacmanSprite(): PacmanSprite {
   const view = new Graphics()
 

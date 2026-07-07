@@ -1,16 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { FRIGHTENED_TICKS, GHOST_HOUSE } from '../constants'
+import { GHOST_HOUSE, levelConfig } from '../constants'
 import { parseMaze } from '../maze'
 import { createPacman } from '../pacman'
 import { nextIntBelow } from '../prng'
 import { chooseDirection, createGhosts, tickGhost, type GhostState, type GhostWorld } from './ghost'
 
 const maze = parseMaze()
+const FRIGHTENED_TICKS = levelConfig(1).frightenedTicks
 
 function makeWorld(overrides: Partial<GhostWorld> = {}): GhostWorld {
   return {
     maze,
     mode: 'scatter',
+    level: 1,
     rngState: 1,
     frightenedTicksLeft: 0,
     pacman: createPacman(),

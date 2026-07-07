@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { LOGIC_HZ, PACMAN_BASE_SPEED, PACMAN_SPAWN_TILE } from './constants'
 import type { Direction } from './direction'
 import { parseMaze, type Maze } from './maze'
-import { createPacman, PACMAN_STEP, setPendingDirection, tickPacman, type PacmanState } from './pacman'
+import { createPacman, setPendingDirection, tickPacman, type PacmanState } from './pacman'
+
+/** Distance per tick at the default (level 1) speed. */
+const PACMAN_STEP = PACMAN_BASE_SPEED / LOGIC_HZ
 
 const maze: Maze = parseMaze()
 
@@ -44,6 +47,18 @@ describe('movement', () => {
     expect(p.x).toBeCloseTo(18.5, 9)
     expect(p.y).toBe(5.5)
     expect(p.distanceTravelled).toBeCloseTo(2, 9)
+  })
+
+  it('honors the speed parameter (level progression)', () => {
+    const slow = pacmanAt(20.5, 5.5, 'left')
+    const fast = pacmanAt(20.5, 5.5, 'left')
+    for (let i = 0; i < 30; i++) {
+      tickPacman(slow, maze, 8)
+      tickPacman(fast, maze, 10)
+    }
+    expect(fast.distanceTravelled).toBeCloseTo(5, 9)
+    expect(slow.distanceTravelled).toBeCloseTo(4, 9)
+    expect(fast.x).toBeLessThan(slow.x) // moved farther left
   })
 
   it('stops exactly at the tile center in front of a wall and stays stopped', () => {

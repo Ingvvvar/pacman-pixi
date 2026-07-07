@@ -18,8 +18,6 @@ export interface PacmanState {
   distanceTravelled: number
 }
 
-/** Distance covered in one logic tick, in tiles. */
-export const PACMAN_STEP = PACMAN_BASE_SPEED / LOGIC_HZ
 
 export function createPacman(): PacmanState {
   return {
@@ -38,9 +36,10 @@ export function setPendingDirection(state: PacmanState, dir: Direction): void {
   state.pendingDir = dir
 }
 
-/** Advances Pacman by exactly one fixed logic tick. Deterministic: no dt. */
-export function tickPacman(state: PacmanState, maze: Maze): void {
-  let remaining = PACMAN_STEP
+/** Advances Pacman by exactly one fixed logic tick. Deterministic: no dt.
+ *  Speed comes from the level table (see constants.LEVELS). */
+export function tickPacman(state: PacmanState, maze: Maze, speedTilesPerSec: number = PACMAN_BASE_SPEED): void {
+  let remaining = speedTilesPerSec / LOGIC_HZ
 
   while (remaining > 0) {
     // A 180° reversal applies immediately, even mid-tile (classic behaviour).

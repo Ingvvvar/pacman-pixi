@@ -1,12 +1,15 @@
 import { GameCanvas } from './ui/GameCanvas'
 import { Hud } from './ui/Hud'
+import { Overlays } from './ui/Overlays'
+import { useGameEvent } from './ui/useGameEvent'
 
-// Screen routing (Menu / Game / GameOver) arrives with phase 5; game screen only for now.
 export default function App() {
+  const status = useGameEvent('statusChanged', 'menu')
   return (
     <main className="app">
       <GameCanvas />
       <Hud />
+      <Overlays status={status} />
     </main>
   )
 }

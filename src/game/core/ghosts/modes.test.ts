@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { CHASE_TICKS, FRIGHTENED_TICKS, SCATTER_TICKS } from '../constants'
+import { CHASE_TICKS, levelConfig, SCATTER_TICKS } from '../constants'
 import { createGhosts } from './ghost'
 import { createModeState, frightenGhosts, tickModes, type ModeWorld } from './modes'
+
+const FRIGHTENED_TICKS = levelConfig(1).frightenedTicks
 
 function makeWorld(): ModeWorld {
   return { ...createModeState(), ghosts: createGhosts() }
@@ -39,7 +41,7 @@ describe('frightened', () => {
   it('frightens active ghosts with a reversal; eaten and house ghosts are untouched', () => {
     const world = makeWorld()
     world.ghosts[1].status = 'eaten'
-    frightenGhosts(world)
+    frightenGhosts(world, FRIGHTENED_TICKS)
     expect(world.frightenedTicksLeft).toBe(FRIGHTENED_TICKS)
     expect(world.ghosts[0].frightened).toBe(true) // blinky is active
     expect(world.ghosts[0].reverseQueued).toBe(true)
@@ -51,7 +53,7 @@ describe('frightened', () => {
     const world = makeWorld()
     run(world, 100)
     const ticksLeftBefore = world.modeTicksLeft
-    frightenGhosts(world)
+    frightenGhosts(world, FRIGHTENED_TICKS)
     run(world, FRIGHTENED_TICKS - 1)
     expect(world.modeTicksLeft).toBe(ticksLeftBefore) // untouched during frightened
     expect(world.ghosts[0].frightened).toBe(true)
@@ -64,10 +66,10 @@ describe('frightened', () => {
 
   it('a second energizer resets the timer and the eat chain', () => {
     const world = makeWorld()
-    frightenGhosts(world)
+    frightenGhosts(world, FRIGHTENED_TICKS)
     run(world, 200)
     world.ghostChain = 2
-    frightenGhosts(world)
+    frightenGhosts(world, FRIGHTENED_TICKS)
     expect(world.frightenedTicksLeft).toBe(FRIGHTENED_TICKS)
     expect(world.ghostChain).toBe(0)
   })

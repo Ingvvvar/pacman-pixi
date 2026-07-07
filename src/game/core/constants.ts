@@ -17,17 +17,17 @@ export const LOGIC_HZ = 60;
 export const MAX_FRAME_MS = 250;
 
 // --- Speeds (tiles per second) ---
+/** Level-1 speed; per-level speeds live in LEVELS below. */
 export const PACMAN_BASE_SPEED = 8;
+/** Constant speed of the scripted house exit (not level-scaled). */
 export const GHOST_SPEED = 7.5;
-export const FRIGHTENED_SPEED = 5;
-/** Eaten ghosts (eyes) race back to the house. */
+/** Eaten ghosts (eyes) race back to the house; constant across levels. */
 export const EATEN_SPEED = 12;
 export const HOUSE_BOUNCE_SPEED = 3;
 
-// --- Ghost mode waves (see docs/SPEC.md) ---
+// --- Ghost mode waves (see docs/SPEC.md); constant across levels ---
 export const SCATTER_TICKS = 7 * LOGIC_HZ;
 export const CHASE_TICKS = 20 * LOGIC_HZ;
-export const FRIGHTENED_TICKS = 6 * LOGIC_HZ;
 
 // --- Ghost house ---
 /** Pellets eaten before each ghost leaves the house (Blinky starts outside). */
@@ -54,9 +54,40 @@ export const RESTRICTED_UP_TILES: ReadonlyArray<{ col: number; row: number }> = 
   { col: 15, row: 23 },
 ];
 
-// --- Death / respawn (minimal freeze; full state machine arrives in phase 5) ---
-export const DEATH_FREEZE_TICKS = LOGIC_HZ; // 1s: world frozen, death animation
-export const RESPAWN_FREEZE_TICKS = LOGIC_HZ; // 1s: READY surrogate after reset
+// --- Timed statuses (state machine, see gameState.ts) ---
+export const READY_TICKS = 2 * LOGIC_HZ; // "READY!" pause before play
+export const DYING_TICKS = LOGIC_HZ; // death animation, world frozen
+export const GAME_OVER_TICKS = 3 * LOGIC_HZ; // then back to the menu
+export const LEVEL_COMPLETE_TICKS = 2.5 * LOGIC_HZ; // maze flash
+
+// --- Level progression (speeds in tiles/sec; see docs/SPEC.md) ---
+export interface LevelConfig {
+  pacmanSpeed: number;
+  ghostSpeed: number;
+  frightenedSpeed: number;
+  frightenedTicks: number;
+  fruitScore: number;
+}
+/** Indexed via levelConfig(); levels beyond the table reuse the last row. */
+export const LEVELS: readonly LevelConfig[] = [
+  { pacmanSpeed: 8.0, ghostSpeed: 7.5, frightenedSpeed: 5.0, frightenedTicks: 6 * LOGIC_HZ, fruitScore: 100 },
+  { pacmanSpeed: 8.5, ghostSpeed: 8.0, frightenedSpeed: 5.5, frightenedTicks: 5 * LOGIC_HZ, fruitScore: 200 },
+  { pacmanSpeed: 9.0, ghostSpeed: 8.5, frightenedSpeed: 6.0, frightenedTicks: 4 * LOGIC_HZ, fruitScore: 300 },
+  { pacmanSpeed: 9.5, ghostSpeed: 9.0, frightenedSpeed: 6.5, frightenedTicks: 3 * LOGIC_HZ, fruitScore: 500 },
+  { pacmanSpeed: 10.0, ghostSpeed: 9.5, frightenedSpeed: 7.0, frightenedTicks: 2 * LOGIC_HZ, fruitScore: 500 },
+];
+
+export function levelConfig(level: number): LevelConfig {
+  return LEVELS[Math.min(level - 1, LEVELS.length - 1)];
+}
+
+// --- Fruit ---
+/** Pellets eaten this level that trigger a fruit spawn. */
+export const FRUIT_SPAWN_PELLETS: readonly number[] = [70, 170];
+/** Fixed lifetime (the arcade randomizes 9-10s; fixed keeps runs deterministic). */
+export const FRUIT_TICKS = 9 * LOGIC_HZ;
+/** Classic spot right below the ghost house, straddling tiles (13,17)/(14,17). */
+export const FRUIT_POS = { x: 14, y: 17.5 } as const;
 
 // --- PRNG ---
 /** Default seed for the deterministic frightened-mode randomness. */

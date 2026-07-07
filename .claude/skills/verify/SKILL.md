@@ -34,6 +34,18 @@ guessing from pixels. Setting fields (`frightenedTicksLeft`, ghost
 positions/flags) is fine for RENDER checks, but keep combos legit — e.g.
 real eaten ghosts always have `frightened: false`.
 
+## GOTCHA: keys and idle farming
+
+- `KeyP`/`KeyQ`/WASD are matched by `event.code`. Synthetic
+  `new KeyboardEvent('keydown', {key: 'p'})` has an EMPTY code and silently
+  does nothing — use `page.keyboard.press('KeyP')` (real events) or pass
+  `{code: 'KeyP'}` explicitly. Arrows/Enter/Escape match by `event.key`, so
+  either way works for them.
+- Wall-clock gaps between tool calls are minutes of game time: chase waves
+  farm an idle Pacman to game over (and back to the menu). Do a whole
+  scenario inside ONE `browser_run_code_unsafe` call, poll positions instead
+  of fixed sleeps, and re-pin injected ghost positions while waiting.
+
 ## Drive (Playwright MCP)
 
 - `browser_navigate` to the dev URL; the game starts immediately (no menu yet —

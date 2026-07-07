@@ -6,10 +6,10 @@
 
 import {
   EATEN_SPEED,
-  FRIGHTENED_SPEED,
   GHOST_HOUSE,
   GHOST_SPEED,
   HOUSE_BOUNCE_SPEED,
+  levelConfig,
   LOGIC_HZ,
   RESTRICTED_UP_TILES,
 } from '../constants'
@@ -38,6 +38,8 @@ export interface GhostState {
 export interface GhostWorld {
   maze: Maze
   mode: 'scatter' | 'chase'
+  /** Current level: ghost/frightened speeds come from the level table. */
+  level: number
   /** Seeded PRNG state; advanced by frightened direction draws. */
   rngState: number
   frightenedTicksLeft: number
@@ -198,7 +200,8 @@ function tickGrid(ghost: GhostState, world: GhostWorld): void {
     ghost.dir = opposite(ghost.dir)
     ghost.reverseQueued = false
   }
-  const speed = ghost.status === 'eaten' ? EATEN_SPEED : ghost.frightened ? FRIGHTENED_SPEED : GHOST_SPEED
+  const config = levelConfig(world.level)
+  const speed = ghost.status === 'eaten' ? EATEN_SPEED : ghost.frightened ? config.frightenedSpeed : config.ghostSpeed
   let remaining = speed / LOGIC_HZ
   while (remaining > 0) {
     if (atTileCenter(ghost)) {

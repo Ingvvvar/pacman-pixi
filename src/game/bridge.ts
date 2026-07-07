@@ -50,6 +50,16 @@ export interface GameEvents extends Record<string, unknown> {
   /** Pellets + energizers still on the board. */
   pelletsChanged: number
   statusChanged: GameStatus
+  levelChanged: number
 }
+
+/** Commands the React UI (and keyboard) sends INTO the game. */
+export type GameCommand = 'start' | 'togglePause' | 'quitToMenu'
+
+export interface UiCommands extends Record<string, unknown> {
+  command: GameCommand
+}
+
+export const commandBridge: Emitter<UiCommands> = createEmitter<UiCommands>()
 
 export const gameBridge: Emitter<GameEvents> = createEmitter<GameEvents>()

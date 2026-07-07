@@ -1,7 +1,7 @@
 // Global ghost-mode scheduler: scatter/chase waves and the frightened timer.
 // Pure logic operating on a world slice; GameState satisfies it structurally.
 
-import { CHASE_TICKS, FRIGHTENED_TICKS, SCATTER_TICKS } from '../constants'
+import { CHASE_TICKS, SCATTER_TICKS } from '../constants'
 import type { GhostState } from './ghost'
 
 export interface ModeState {
@@ -41,9 +41,10 @@ export function tickModes(world: ModeWorld): void {
   }
 }
 
-/** Energizer eaten: frighten the free-roaming ghosts and reset the eat chain. */
-export function frightenGhosts(world: ModeWorld): void {
-  world.frightenedTicksLeft = FRIGHTENED_TICKS
+/** Energizer eaten: frighten the free-roaming ghosts and reset the eat chain.
+ *  Duration comes from the level table (shorter on later levels). */
+export function frightenGhosts(world: ModeWorld, durationTicks: number): void {
+  world.frightenedTicksLeft = durationTicks
   world.ghostChain = 0
   for (const ghost of world.ghosts) {
     // Eaten ghosts stay eyes and later revive NON-frightened even if the

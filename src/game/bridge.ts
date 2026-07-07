@@ -45,6 +45,8 @@ export function createEmitter<Events extends Record<string, unknown>>(): Emitter
 export interface GameEvents extends Record<string, unknown> {
   scoreChanged: number
   livesChanged: number
+  /** Pellets + energizers still on the board. */
+  pelletsChanged: number
 }
 
 export const gameBridge: Emitter<GameEvents> = createEmitter<GameEvents>()

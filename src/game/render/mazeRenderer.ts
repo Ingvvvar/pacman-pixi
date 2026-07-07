@@ -1,6 +1,6 @@
 import { Container, Graphics } from 'pixi.js'
 import { TILE_SIZE } from '../core/constants'
-import { TILE, type Maze, type TilePos } from '../core/maze'
+import { TILE, tileKey, type Maze, type TilePos } from '../core/maze'
 
 // Classic palette; glow and line-traced walls arrive with phase 6 (polish).
 const WALL_COLOR = 0x2121de
@@ -14,10 +14,6 @@ export interface MazeLayer {
   container: Container
   /** Pellet/energizer graphics by "col,row" key; phase 3 removes them when eaten. */
   pellets: Map<string, Graphics>
-}
-
-export function tileKey(pos: TilePos): string {
-  return `${pos.col},${pos.row}`
 }
 
 export function createMazeLayer(maze: Maze): MazeLayer {

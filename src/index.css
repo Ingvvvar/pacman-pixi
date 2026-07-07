@@ -34,3 +34,24 @@ body {
 .game-canvas canvas {
   display: block;
 }
+
+.hud {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 24px;
+  font-family: 'Courier New', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffe600;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hud-lives {
+  color: #ff3b3b;
+}

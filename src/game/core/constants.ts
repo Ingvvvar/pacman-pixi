@@ -9,6 +9,12 @@ export const TILE_SIZE = 8;
 // --- Timing ---
 /** Fixed logic tick rate, Hz. Render interpolates between ticks. */
 export const LOGIC_HZ = 60;
+/**
+ * Per-frame elapsed-time cap for the tick accumulator, ms. After a background
+ * tab stall the excess is dropped, so logic never catches up hundreds of
+ * ticks in a single frame.
+ */
+export const MAX_FRAME_MS = 250;
 
 // --- Speeds (tiles per second) ---
 export const PACMAN_BASE_SPEED = 8;

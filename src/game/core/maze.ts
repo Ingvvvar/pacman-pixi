@@ -27,6 +27,11 @@ export interface TilePos {
   row: number
 }
 
+/** Canonical string key for a tile, used by pellet bookkeeping and the renderer. */
+export function tileKey(pos: TilePos): string {
+  return `${pos.col},${pos.row}`
+}
+
 export interface Maze {
   cols: number
   rows: number

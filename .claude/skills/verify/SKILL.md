@@ -26,6 +26,15 @@ by chase waves repeatedly; reload before measuring anything.
 
 ## Introspection
 
+Dev builds also expose `window.__EFFECTS__` (particle/popup layer) for
+stress checks: `spawnBurst`, `spawnScore`, `activeParticles()`.
+
+Rendering gotcha: `renderer.generateTexture` defaults to resolution 1 —
+tiny shapes become blobs under the ~4-6x letterbox scale. Pass
+`{ target, resolution: 8 }`.
+
+## Introspection (game state)
+
 Dev builds expose `window.__GAME__` — the live core `GameState` of the
 SURVIVING app instance (set in `GameCanvas.tsx` after StrictMode's double
 mount settles; `__PIXI_APP__` may point to the destroyed twin). Poll it to

@@ -51,10 +51,11 @@ export interface GameEvents extends Record<string, unknown> {
   pelletsChanged: number
   statusChanged: GameStatus
   levelChanged: number
+  muteChanged: boolean
 }
 
-/** Commands the React UI (and keyboard) sends INTO the game. */
-export type GameCommand = 'start' | 'togglePause' | 'quitToMenu'
+/** Commands the React UI (and keyboard) sends INTO the game or the audio. */
+export type GameCommand = 'start' | 'togglePause' | 'quitToMenu' | 'toggleMute'
 
 export interface UiCommands extends Record<string, unknown> {
   command: GameCommand

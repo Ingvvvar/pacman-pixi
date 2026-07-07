@@ -33,6 +33,8 @@ body {
 
 .game-canvas canvas {
   display: block;
+  /* Swipes steer the game; the page must never scroll/zoom on touch. */
+  touch-action: none;
 }
 
 .hud {
@@ -54,6 +56,22 @@ body {
 
 .hud-lives {
   color: #ff3b3b;
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hud-mute {
+  pointer-events: auto;
+  background: none;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  filter: grayscale(0.3);
 }
 
 .overlay {

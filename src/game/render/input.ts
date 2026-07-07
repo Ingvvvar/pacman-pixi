@@ -20,6 +20,7 @@ const DIRECTION_BY_KEY: Readonly<Record<string, Direction>> = {
 const COMMAND_BY_CODE: Readonly<Record<string, GameCommand>> = {
   KeyP: 'togglePause',
   KeyQ: 'quitToMenu',
+  KeyM: 'toggleMute',
 }
 
 const COMMAND_BY_KEY: Readonly<Record<string, GameCommand>> = {

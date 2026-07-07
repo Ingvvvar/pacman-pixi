@@ -24,6 +24,11 @@ export function GameCanvas() {
         }
         game = created
         container.appendChild(created.app.canvas)
+        if (import.meta.env.DEV) {
+          // The SURVIVING instance only (StrictMode dev-mounts two): used by
+          // e2e verification, see .claude/skills/verify.
+          ;(globalThis as Record<string, unknown>).__GAME__ = created.game
+        }
       })
       .catch((error: unknown) => {
         console.error('Failed to initialize Pixi application', error)

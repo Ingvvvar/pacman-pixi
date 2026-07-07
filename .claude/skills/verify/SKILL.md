@@ -13,6 +13,27 @@ npm run dev        # Vite dev server, prints http://localhost:5173
 
 Run in background; the URL appears within ~1s in the output.
 
+## GOTCHA: rAF throttling (occluded window)
+
+If the Playwright browser window is hidden behind other windows, macOS Chromium
+throttles requestAnimationFrame to ~1 fps even though `document.visibilityState`
+is "visible". Symptoms: `browser_take_screenshot` times out, game runs in slow
+motion (the accumulator clamp keeps it at ~15 ticks/s). **Always call
+`page.bringToFront()` (via `browser_run_code_unsafe`) before timing-sensitive
+runs**, and re-check `__PIXI_APP__.ticker.FPS` if behavior looks wrong. A page
+left throttled for minutes accumulates game time — standing Pacman gets killed
+by chase waves repeatedly; reload before measuring anything.
+
+## Introspection
+
+Dev builds expose `window.__GAME__` — the live core `GameState` of the
+SURVIVING app instance (set in `GameCanvas.tsx` after StrictMode's double
+mount settles; `__PIXI_APP__` may point to the destroyed twin). Poll it to
+observe status/lives/score/ghost transitions with timestamps instead of
+guessing from pixels. Setting fields (`frightenedTicksLeft`, ghost
+positions/flags) is fine for RENDER checks, but keep combos legit — e.g.
+real eaten ghosts always have `frightened: false`.
+
 ## Drive (Playwright MCP)
 
 - `browser_navigate` to the dev URL; the game starts immediately (no menu yet —

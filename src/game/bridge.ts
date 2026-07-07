@@ -2,6 +2,8 @@
 // The game emits rare events (score, lives, game state); React subscribes.
 // Never push per-frame state (positions, ticks) through here.
 
+import type { GameStatus } from './core/gameState'
+
 export type Listener<T> = (payload: T) => void;
 
 export interface Emitter<Events extends Record<string, unknown>> {
@@ -47,6 +49,7 @@ export interface GameEvents extends Record<string, unknown> {
   livesChanged: number
   /** Pellets + energizers still on the board. */
   pelletsChanged: number
+  statusChanged: GameStatus
 }
 
 export const gameBridge: Emitter<GameEvents> = createEmitter<GameEvents>()

@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Session/tooling artifacts
+.playwright-mcp/
+.claude/*
+!.claude/skills/
+*.b64
